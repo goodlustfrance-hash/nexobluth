@@ -1,8 +1,8 @@
 # Dossier de chiffrement NexoBluth 2.2.0 (8)
 
-Préparation du 17 novembre 2026. Pays de premiers tests confirmés par le propriétaire : **France, Maroc et États-Unis**. Ce document rassemble les faits techniques et les prochaines démarches ; il ne constitue ni une attestation signée, ni un récépissé ANSSI, ni un classement américain CCATS, ni une autorisation marocaine.
+Préparation du 17 novembre 2026. Périmètre actualisé par le propriétaire : **Maroc et États-Unis uniquement pour la première bêta ; France reportée**. Ce document rassemble les faits techniques et les prochaines démarches ; il ne constitue ni une attestation signée, ni un récépissé ANSSI, ni un classement américain CCATS, ni une autorisation marocaine.
 
-Le propriétaire confirme ne disposer d’aucun document de conformité pour NexoBluth. Il s’agit donc d’un premier dossier, à constituer. La page officielle de création de compte a été ouverte ; la connexion et la confirmation des informations légales restent à effectuer par le propriétaire. Aucune démarche authentifiée ANSSI n’a encore été créée ou déposée.
+Le propriétaire confirme ne disposer d’aucun document de conformité pour NexoBluth. Il a refusé de créer un compte ANSSI et précisé ne pas résider en France. La démarche française est laissée de côté conformément à sa décision de reporter les tests en France. Aucune démarche authentifiée ANSSI n’a été créée ou déposée ; ne pas lui redemander cette connexion sans nouveau choix de sa part.
 
 ## Situation Apple vérifiée
 
@@ -11,6 +11,12 @@ Le build iOS est techniquement valide dans TestFlight. L’état « Informations
 À l’étape 3, le document explicitement demandé est le **formulaire français de déclaration et demande d’autorisation d’opérations relatives à un moyen de cryptologie**. Le bouton Enregistrer reste désactivé tant qu’aucune pièce n’est jointe. Aucune déclaration définitive n’a été soumise, aucun fichier non officiel n’a été présenté comme récépissé et aucun code d’exemption n’a été ajouté à l’IPA.
 
 Le choix « standard » a servi à préparer le parcours correspondant aux primitives effectivement présentes. **Il ne tranche pas la classification réglementaire du protocole propre à NexoBluth.** Cette qualification doit être vérifiée avant le dépôt définitif ; elle peut modifier les documents américains à joindre.
+
+Le retrait de la France permet de préparer une réponse **France : Non** pour ce périmètre de bêta. Il ne détermine pas la catégorie de chiffrement. L’aperçu officiel Apple inclut les protocoles cryptographiques non publiés dans sa définition du chiffrement non standard. Le build reste `MISSING_EXPORT_COMPLIANCE` : aucune exemption n’a été soumise. Après autorisation explicite du propriétaire, la question détaillée conservée dans `artifacts/NexoBluth-question-Apple-chiffrement.txt` a été **envoyée le 17 novembre 2026 à Apple Developer Support, App Setup → Encryption**. Le numéro de dossier reçu est conservé dans les artefacts locaux ; aucune clé, source privée ou conversation n’a été jointe. Une réponse Apple sur son questionnaire ne remplace pas une éventuelle détermination BIS ou DGSSI.
+
+Le propriétaire a précisé être **le seul testeur envisagé actuellement** et ne toujours disposer que de ses Android Samsung/Honor, sans iPhone. Le groupe interne **NexoBluth - Test personnel** est créé, sans distribution automatique, avec zéro testeur et zéro build associé tant que la conformité reste en attente. Aucun groupe externe ni lien public n’a été créé. Toute future phase externe reste limitée aux destinations confirmées Maroc / États-Unis ; le nom d’un groupe TestFlight ne crée pas de restriction géographique.
+
+Les descriptions françaises et anglaises, l’adresse de retour, les consignes du build et les notes de revue sont **enregistrées chez Apple** ; copie non secrète dans `artifacts/NexoBluth-TestFlight-beta-preparation.json`. Le propriétaire a confirmé le contact ABDELKRIM RTAIMATE / contact@software4u.cloud et fourni son téléphone, enregistré uniquement dans les coordonnées de revue Apple, sans le recopier dans le dépôt ni dans les archives sources. Contrôle API du 17 novembre à 13:04 UTC : les deux langues, les consignes, le contact et le téléphone sont présents ; les états interne et externe restent `MISSING_EXPORT_COMPLIANCE`.
 
 ## Texte de présentation préparé pour Apple
 
@@ -54,7 +60,7 @@ Ne pas inventer de SIRET pour une société étrangère. La dénomination et l�
 
 Ces brochures sont des pièces préparatoires. Elles ne remplacent pas le formulaire et l’attestation de bonne foi signée du déclarant, ni les documents délivrés par une administration. Elles ne contiennent aucune clé privée ou donnée de conversation. Les dossiers `output`, `tmp` et `artifacts` sont exclus des sources distribuées ; conserver les documents administratifs personnels hors du dépôt.
 
-## France : procédure officielle actuelle
+## France : procédure conservée pour une phase ultérieure
 
 La démarche ANSSI est disponible sur [demarche.numerique.gouv.fr](https://demarche.numerique.gouv.fr/commencer/declaration-relative-a-un-moyen-de-cryptologie). La notice datée du 31 mars 2026 décrit le formulaire en ligne et distingue l’accusé de dépôt de l’attestation de déclaration délivrée après acceptation.
 
@@ -72,9 +78,9 @@ Les primitives AES-GCM, X25519, Ed25519 et HKDF sont publiées. En revanche, les
 
 Question technique préparée, non envoyée :
 
-> NexoBluth 2.2.0 is a consumer offline messaging application using published AES-256-GCM, X25519, Ed25519, HKDF-SHA256 and HMAC-SHA256 primitives from a third-party library. It implements application-specific sealed-envelope, file-transfer and voice-session formats. Its source repository is private and public availability of the complete protocol has not been established. Please confirm whether the product is described by EAR 740.17(b)(3)(ii), the applicable ECCN, and whether a BIS classification request is required before distribution through Apple TestFlight to France and Morocco, alongside domestic US testing.
+> NexoBluth 2.2.0 is a consumer offline messaging application using published AES-256-GCM, X25519, Ed25519, HKDF-SHA256 and HMAC-SHA256 primitives from a third-party library. It implements application-specific sealed-envelope, file-transfer and voice-session formats. Its source repository is private and public availability of the complete protocol has not been established. Please confirm whether the product is described by EAR 740.17(b)(3)(ii), the applicable ECCN, and whether a BIS classification request is required before distribution through Apple TestFlight to Morocco, alongside domestic US testing. France has been deferred.
 
-La présence de testeurs aux États-Unis ne supprime pas les formalités liées aux destinations françaises et marocaines.
+La présence de testeurs aux États-Unis ne supprime pas les formalités applicables à une distribution au Maroc. Aucun classement ou document américain n’a été inventé.
 
 ## Maroc : vérifier l’opération et les dispenses
 

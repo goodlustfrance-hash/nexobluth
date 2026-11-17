@@ -6,6 +6,8 @@ Le projet Flutter 2.2 partage les contacts, textes, fichiers, vocaux et le proto
 
 L’utilisateur a confirmé le 17 novembre 2026 la mise à jour des deux Android, la conservation de ses messages Samsung et le fonctionnement du Honor. Il possède un abonnement Apple Developer Program actif. Les performances audio de chaque modèle n’ont pas été mesurées ici.
 
+Lors de la préparation TestFlight, il a confirmé être le seul testeur et ne toujours pas disposer d’iPhone. Les coordonnées, descriptions et consignes bilingues sont enregistrées chez Apple, et un groupe interne personnel est créé. Le build attend encore la déclaration de chiffrement ; une demande de clarification a été envoyée à Apple avec son accord. Cette préparation ne rend pas la version iOS installable sur Samsung ou Honor et ne constitue pas un essai sur iPhone réel.
+
 L’APK Android ne s’installe pas sur iPhone. La fabrication iOS utilise Xcode sur macOS. Depuis Windows, un exécuteur macOS hébergé permet de compiler ; l’installation sur un téléphone nécessite ensuite la signature Apple et une méthode de distribution autorisée. La compilation, l’activation des comptes et le téléchargement TestFlight demandent Internet ; **les conversations de NexoBluth fonctionnent ensuite sans Internet, à portée BLE**.
 
 ## Première étape : compilation sans certificat

@@ -10,7 +10,15 @@ L'IPA **2.2.0 (8)** issue de la compilation signée nº 4 a été envoyée direc
 
 TestFlight affiche **Informations manquantes** pour le build 8 : le bouton **Gérer** ouvre le questionnaire **Documents sur le chiffrement des apps**. Aucune réponse d'exemption n'a été enregistrée. Le build est techniquement valide, mais pas encore disponible pour les testeurs.
 
-Les premiers testeurs sont prévus en France, au Maroc et aux États-Unis. Le parcours Apple avec France = Oui exige une pièce française. Deux brochures et les réponses techniques ont été préparées ; voir [CHIFFREMENT_TESTFLIGHT.md](CHIFFREMENT_TESTFLIGHT.md). La déclaration définitive et les classifications applicables restent à compléter avec les justificatifs du propriétaire.
+Le propriétaire a limité les premiers tests au **Maroc et aux États-Unis**, avec **France reportée**. Les brochures françaises sont conservées pour plus tard. La catégorie de chiffrement reste à confirmer à cause du protocole cryptographique propre au projet ; voir [CHIFFREMENT_TESTFLIGHT.md](CHIFFREMENT_TESTFLIGHT.md). Le retrait de la France ne permet pas de déclarer arbitrairement une exemption.
+
+Contrôle API du 17 novembre 2026 à 13:04 UTC : build `VALID`, états interne et externe `MISSING_EXPORT_COMPLIANCE`, descriptions et adresse de retour **fr-FR / en-US enregistrées**, consignes du build dans les deux langues, notes de revue et coordonnées de contact complètes. L’URL de politique de confidentialité reste à préparer pour une future diffusion externe. Les textes et leur périmètre sont conservés dans `artifacts/NexoBluth-TestFlight-beta-preparation.json` ; le téléphone n’est pas copié dans les sources.
+
+Le propriétaire est le seul testeur envisagé et n’a toujours pas d’iPhone. Le groupe interne **NexoBluth - Test personnel** est créé, distribution automatique désactivée, zéro testeur et zéro build associé. Aucun groupe externe ni lien public n’est créé. Le retrait de la France n’a pas été utilisé pour soumettre une exemption de chiffrement non vérifiée. Une question a été envoyée à l’assistance Apple après accord explicite, dans la rubrique **App Setup → Encryption** ; message et accusé de réception sont conservés dans `artifacts`. La réponse Apple et l’accès à un vrai iPhone restent nécessaires pour poursuivre les essais.
+
+La tentative précédente d’enregistrement par la clé au rôle Développeur avait reçu **HTTP 403 FORBIDDEN_ERROR au premier POST de localisation**, sans mutation. L’enregistrement a ensuite été effectué et confirmé dans l’interface connectée du propriétaire. Les droits de la clé n’ont pas été élargis.
+
+Le script `tool/testflight_metadata.ps1 -Mode Inspect` lit uniquement l’état de NexoBluth. Son mode explicite `Prepare` est limité aux métadonnées et groupes vides sans lien public ; il ne modifie aucune déclaration de chiffrement, n’associe aucun build à un groupe, n’invite personne et ne soumet aucune revue. La clé actuelle ne permet pas ce mode d’écriture. Ne pas multiplier les tentatives avec les mêmes droits.
 
 Ce chargement ne publie pas l'application sur l'App Store, ne soumet pas de revue bêta et n'invite aucun testeur. Les déclarations de chiffrement et les essais sur un vrai iPhone restent des étapes distinctes.
 

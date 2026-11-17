@@ -2,7 +2,7 @@
 
 Le workflow manuel `.github/workflows/ios-sign.yml` fabrique une IPA de distribution App Store Connect. Il ne charge pas la version chez Apple et n'invite aucun testeur. Le numéro de build est égal au numéro d'exécution du workflow plus quatre.
 
-**Compilation signée réussie le 17 novembre 2026 : NexoBluth 2.2.0 (8)**, [exécution nº 4](https://github.com/goodlustfrance-hash/nexobluth/actions/runs/44003453281), durée 2 min 47 s. L'IPA a été téléchargée, son empreinte comparée au rapport du Mac et son contenu revérifié sous Windows. Fichier local : `artifacts/NexoBluth-2.2.0-build8-AppStore.ipa`, 24 719 502 octets. SHA-256 : `4c21b88990d3a66313f9042f1a6f34bc8bfad250f0545bafb9f02f87dd409212`. Le chargement dans App Store Connect reste à effectuer.
+**Compilation signée réussie le 17 novembre 2026 : NexoBluth 2.2.0 (8)**, [exécution nº 4](https://github.com/goodlustfrance-hash/nexobluth/actions/runs/44003453281), durée 2 min 47 s. L'IPA a été téléchargée, son empreinte comparée au rapport du Mac et son contenu revérifié sous Windows. Fichier local : `artifacts/NexoBluth-2.2.0-build8-AppStore.ipa`, 24 719 502 octets. SHA-256 : `4c21b88990d3a66313f9042f1a6f34bc8bfad250f0545bafb9f02f87dd409212`. Elle a ensuite été envoyée à App Store Connect depuis Windows ; voir [TESTFLIGHT_WINDOWS.md](TESTFLIGHT_WINDOWS.md).
 
 ## Identité vérifiée le 17 novembre 2026
 
@@ -50,6 +50,6 @@ L'artefact privé `NexoBluth-iOS-SIGNED-N` contient l'IPA, les dSYM et le rappor
 
 ## Après la compilation
 
-Créer la fiche NexoBluth dans App Store Connect, configurer un moyen de chargement autorisé, charger l'IPA, répondre aux questions de chiffrement puis organiser le test TestFlight. La compilation signée n'est ni une publication App Store ni une validation Bluetooth/microphone sur iPhone réel.
+La fiche NexoBluth est créée et l'IPA chargée avec la clé App Store Connect dédiée, protégée localement sur Windows. La procédure, l'état Apple et les étapes de test sont dans [TESTFLIGHT_WINDOWS.md](TESTFLIGHT_WINDOWS.md). La compilation signée et le chargement ne constituent ni une publication App Store ni une validation Bluetooth/microphone sur iPhone réel.
 
 Références : [GitHub, signature Xcode sur un runner macOS](https://docs.github.com/en/actions/how-tos/deploy/deploy-to-third-party-platforms/sign-xcode-applications), [Apple, profil App Store Connect](https://developer.apple.com/help/account/provisioning-profiles/create-an-app-store-provisioning-profile/), [Flutter, distribution iOS](https://docs.flutter.dev/deployment/ios).

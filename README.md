@@ -1,6 +1,6 @@
 # NexoBluth 2.2
 
-**iPhone depuis Windows :** IPA **2.2.0 (8) compilée et signée Apple**, contrôles de signature et d’Opus réussis sur macOS hébergé. Voir [INSTALLATION_IPHONE.md](docs/INSTALLATION_IPHONE.md) et [SIGNATURE_IPHONE.md](docs/SIGNATURE_IPHONE.md). Cible iOS 15+ ; chargement TestFlight et essais sur de vrais iPhone encore nécessaires.
+**iPhone depuis Windows :** fiche Apple créée et IPA **2.2.0 (8) compilée, signée et envoyée à TestFlight**. Contrôles de signature et d’Opus réussis sur macOS hébergé ; envoi effectué directement depuis Windows. Voir [TESTFLIGHT_WINDOWS.md](docs/TESTFLIGHT_WINDOWS.md) pour l’état Apple et la procédure, puis [INSTALLATION_IPHONE.md](docs/INSTALLATION_IPHONE.md). Cible iOS 15+ ; essais sur de vrais iPhone encore nécessaires.
 
 La 2.2 ajoute **les messages vocaux enregistrés et le talkie-walkie en direct**, chiffrés sur Bluetooth. Voir [le guide vocal](docs/VOIX.md) pour les deux parcours et leurs tests. Le direct est une fonction de développement : sa fluidité sur Samsung/Honor et iPhone reste à mesurer sur matériel.
 

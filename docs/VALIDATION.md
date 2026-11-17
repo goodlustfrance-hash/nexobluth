@@ -11,7 +11,7 @@
 - Artefact GitHub nº `14293900899`, `NexoBluth-iOS-SIGNED-4`, **65 197 246 octets**, SHA-256 `d0206eef5b90ceb866807609518422a2802cb6892372b8e3cdf14310701d26f1`, téléchargé et comparé à l'empreinte GitHub. Il contient l'IPA, les dSYM et le rapport de validation.
 - IPA extraite : `artifacts/NexoBluth-2.2.0-build8-AppStore.ipa`, **24 719 502 octets**, SHA-256 `4c21b88990d3a66313f9042f1a6f34bc8bfad250f0545bafb9f02f87dd409212`. Intégrité ZIP, empreinte et métadonnées du bundle revérifiées sous Windows. Rapport : `artifacts/NexoBluth-iOS-build8-validation.json`.
 
-**L'IPA n'a pas été envoyée à Apple.** La fiche App Store Connect, le chargement TestFlight et les essais Bluetooth/microphone/haut-parleur sur un vrai iPhone avec Samsung/Honor restent à réaliser. L'IPA de distribution App Store ne s'installe pas directement par ouverture du fichier. Guide : [SIGNATURE_IPHONE.md](SIGNATURE_IPHONE.md).
+**L'IPA a été envoyée et traitée par Apple le 17 novembre 2026.** Fiche NexoBluth nº `6835697762`, transfert Windows via l'API officielle et une clé dédiée autorisée par le propriétaire. Les cinq parties ont été reçues, l'upload est `COMPLETE` et le build `VALID`, sans erreur ni avertissement à 02:54 UTC. Identifiant Apple : `141decb2-20c5-41ce-b87a-b29121438b6d`. Les quatre tests négatifs du script Windows refusent une IPA modifiée, un autre Bundle ID, un rapport sans signature validée et une autre équipe avant lecture de clé ou réseau. Voir [TESTFLIGHT_WINDOWS.md](TESTFLIGHT_WINDOWS.md) pour les étapes de distribution restantes. Les essais Bluetooth/microphone/haut-parleur sur un vrai iPhone avec Samsung/Honor restent à réaliser. L'IPA de distribution App Store ne s'installe pas directement par ouverture du fichier.
 
 ## Préparation iOS — 17 novembre 2026
 

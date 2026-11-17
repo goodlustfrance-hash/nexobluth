@@ -1,0 +1,4 @@
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"
+#include "Generated.xcconfig"
+// Retain the dynamic Opus dependency used through Dart FFI in release as well.
+OTHER_LDFLAGS = $(inherited) -Wl,-u,_opus_get_version_string

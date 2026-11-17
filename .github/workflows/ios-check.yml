@@ -1,0 +1,79 @@
+name: NexoBluth iOS - compilation et test natif
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexobluth-ios-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      CI: 'true'
+      COCOAPODS_DISABLE_STATS: 'true'
+      PUB_CACHE: ${{ runner.temp }}/nexobluth-pub-cache
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Flutter 3.50.0 exact
+        uses: actions/checkout@v6
+        with:
+          repository: flutter/flutter
+          ref: ab2912035e160d9cad6306df307576da6128ebdb
+          path: .tooling/flutter
+          persist-credentials: false
+      - name: Outils Apple et Flutter
+        run: |
+          echo "$GITHUB_WORKSPACE/.tooling/flutter/bin" >> "$GITHUB_PATH"
+          .tooling/flutter/bin/flutter config --no-analytics --enable-swift-package-manager
+          .tooling/flutter/bin/flutter precache --ios
+          xcodebuild -version
+          pod --version
+      - name: Dependances verrouillees
+        run: flutter pub get --enforce-lockfile
+      - name: Analyse et tests du moteur
+        run: |
+          flutter analyze --no-pub
+          flutter test --no-pub --reporter expanded
+      - name: Compiler pour un iPhone reel sans signature
+        run: bash tool/build_ios.sh unsigned
+      - name: Archiver le resultat technique non installable
+        run: |
+          mkdir -p artifacts
+          ditto -c -k --sequesterRsrc --keepParent build/ios/iphoneos/Runner.app artifacts/NexoBluth-iOS-UNSIGNED.app.zip
+          printf '%s\n' 'Build technique NON INSTALLABLE sur iPhone. Signature Apple et distribution TestFlight encore necessaires.' > artifacts/iOS-UNSIGNED-LIRE.txt
+      - name: Demarrer un simulateur iPhone
+        run: |
+          xcrun simctl list devices available --json > "$RUNNER_TEMP/nexobluth-simulators.json"
+          sim_id=$(python3 - "$RUNNER_TEMP/nexobluth-simulators.json" <<'PY'
+          import json, sys
+          with open(sys.argv[1]) as f:
+              data = json.load(f)
+          devices = [d for runtime, ds in data['devices'].items() if '.iOS-' in runtime for d in ds if d['isAvailable'] and d['name'].startswith('iPhone')]
+          if not devices:
+              raise SystemExit('No iPhone simulator installed in this runner image')
+          print(devices[0]['udid'])
+          PY
+          )
+          xcrun simctl boot "$sim_id"
+          xcrun simctl bootstatus "$sim_id" -b
+          echo "NEXOBLUTH_SIMULATOR_ID=$sim_id" >> "$GITHUB_ENV"
+      - name: Tester Opus et la sortie PCM iOS natifs
+        timeout-minutes: 15
+        run: flutter test integration_test/ios_smoke_test.dart --no-pub -d "$NEXOBLUTH_SIMULATOR_ID" --reporter expanded
+      - name: Conserver le bundle uniquement si tous les controles passent
+        uses: actions/upload-artifact@v6
+        with:
+          name: NexoBluth-iOS-UNSIGNED-${{ github.run_number }}
+          path: |
+            artifacts/NexoBluth-iOS-UNSIGNED.app.zip
+            artifacts/iOS-UNSIGNED-LIRE.txt
+          retention-days: 7
+          if-no-files-found: error

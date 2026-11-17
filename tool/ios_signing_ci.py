@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import plistlib
+import re
 import secrets
 import shlex
 import shutil
@@ -25,6 +26,8 @@ def run(*args, **kwargs):
         for value in _sensitive_values:
             detail = detail.replace(value, '[REDACTED]')
         operation = args[1] if len(args) > 1 else ''
+        if args[0] == 'security' and operation == 'import':
+            operation += ' ' + Path(args[2]).name
         raise RuntimeError(f'{Path(args[0]).name} {operation} failed with exit code {result.returncode}: {detail[-1500:].strip()}')
     return result.stdout
 
@@ -58,8 +61,19 @@ def setup():
     run('security', 'create-keychain', '-p', keychain_password, str(keychain))
     run('security', 'set-keychain-settings', '-lut', '3600', str(keychain))
     run('security', 'unlock-keychain', '-p', keychain_password, str(keychain))
-    run('security', 'import', str(directory / 'distribution.p12'), '-P', os.environ['NEXO_IOS_CERTIFICATE_PASSWORD'],
-        '-k', str(keychain), '-t', 'cert', '-f', 'pkcs12', '-T', '/usr/bin/codesign', '-T', '/usr/bin/security')
+    run('security', 'list-keychains', '-d', 'user', '-s', str(keychain), *original_keychains)
+    try:
+        run('security', 'import', str(directory / 'distribution.p12'), '-P', os.environ['NEXO_IOS_CERTIFICATE_PASSWORD'],
+            '-k', str(keychain), '-t', 'cert', '-f', 'pkcs12', '-T', '/usr/bin/codesign', '-T', '/usr/bin/security')
+    except RuntimeError as error:
+        if 'already exists in the keychain' not in str(error):
+            raise
+        # Some importers report a duplicate after installing the identity. Never
+        # accept this unless the expected certificate AND private key are present.
+        existing = run('security', 'find-identity', '-v', '-p', 'codesigning', str(keychain)).decode()
+        if CERTIFICATE_SHA1 not in existing:
+            raise
+        print('P12 import reported a duplicate; exact valid identity verified in the temporary keychain.')
     # Apple's public intermediate, needed to construct the code signing chain.
     intermediate = directory / 'AppleWWDRCAG3.cer'
     with urllib.request.urlopen('https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer', timeout=30) as response:
@@ -67,9 +81,18 @@ def setup():
     subject = run('openssl', 'x509', '-inform', 'DER', '-in', str(intermediate), '-noout', '-subject').decode()
     if 'Apple Worldwide Developer Relations Certification Authority' not in subject or 'G3' not in subject:
         raise ValueError('Unexpected Apple intermediate certificate')
-    run('security', 'import', str(intermediate), '-k', str(keychain))
+    try:
+        run('security', 'import', str(intermediate), '-k', str(keychain))
+    except RuntimeError as error:
+        if 'already exists in the keychain' not in str(error):
+            raise
+        existing = run('security', 'find-certificate', '-a', '-p').decode()
+        certificates = [base64.b64decode(pem) for pem in re.findall(
+            r'-----BEGIN CERTIFICATE-----\s*(.*?)\s*-----END CERTIFICATE-----', existing, re.DOTALL)]
+        if intermediate.read_bytes() not in certificates:
+            raise ValueError('Duplicate intermediate does not match the official Apple G3 certificate') from None
+        print('Official Apple G3 intermediate already installed; exact DER certificate verified.')
     run('security', 'set-key-partition-list', '-S', 'apple-tool:,apple:', '-k', keychain_password, str(keychain))
-    run('security', 'list-keychains', '-d', 'user', '-s', str(keychain), *original_keychains)
     identities = run('security', 'find-identity', '-v', '-p', 'codesigning', str(keychain)).decode()
     if CERTIFICATE_SHA1 not in identities:
         raise ValueError('Expected valid Apple Distribution identity is missing')

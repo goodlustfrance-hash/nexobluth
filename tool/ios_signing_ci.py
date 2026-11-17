@@ -14,12 +14,18 @@ import urllib.request
 
 from ios_profile import BUNDLE_ID, CERTIFICATE_SHA1, TEAM_ID, validate_profile
 
+_sensitive_values = [value for name, value in os.environ.items() if name.startswith('NEXO_IOS_') and value]
+
 
 def run(*args, **kwargs):
     result = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, **kwargs)
     if result.returncode:
-        # Never include argv: import/unlock commands contain secret passwords.
-        raise RuntimeError(f'{Path(args[0]).name} failed with exit code {result.returncode}')
+        # Never include full argv: import/unlock commands contain secret passwords.
+        detail = result.stderr.decode('utf-8', errors='replace')
+        for value in _sensitive_values:
+            detail = detail.replace(value, '[REDACTED]')
+        operation = args[1] if len(args) > 1 else ''
+        raise RuntimeError(f'{Path(args[0]).name} {operation} failed with exit code {result.returncode}: {detail[-1500:].strip()}')
     return result.stdout
 
 
@@ -47,6 +53,7 @@ def setup():
     # Verify the CMS signature cryptographically; Xcode validates eligibility at export.
     run('openssl', 'cms', '-verify', '-inform', 'DER', '-in', str(directory / 'profile.mobileprovision'), '-noverify', '-out', os.devnull)
     keychain_password = secrets.token_urlsafe(48)
+    _sensitive_values.append(keychain_password)
     print(f'::add-mask::{keychain_password}', flush=True)
     run('security', 'create-keychain', '-p', keychain_password, str(keychain))
     run('security', 'set-keychain-settings', '-lut', '3600', str(keychain))

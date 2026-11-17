@@ -34,4 +34,8 @@ dev_dependencies:
   flutter_lints: 6.0.0
 
 flutter:
+  # opus_codec_ios 3.0.5 has an invalid relative XCFramework path in its
+  # Swift package. Use its supported CocoaPods integration until that is fixed.
+  config:
+    enable-swift-package-manager: false
   uses-material-design: true

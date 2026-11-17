@@ -1,7 +1,7 @@
 platform :ios, '15.0'
 
-# flutter_pcm_sound does not supply a Swift Package. Flutter's helper skips the
-# other plugins that are already resolved by Swift Package Manager.
+# CocoaPods compatibility is selected in pubspec.yaml: opus_codec_ios 3.0.5 has
+# an invalid Swift package binary path, and flutter_pcm_sound has no package.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
 
 project 'Runner', {

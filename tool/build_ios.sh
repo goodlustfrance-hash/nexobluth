@@ -18,7 +18,6 @@ done
 xcodebuild -version
 xcrun --sdk iphoneos --show-sdk-version
 flutter --version --machine | python3 -c 'import json,sys; v=json.load(sys.stdin); assert v["frameworkVersion"] == "3.50.0", "Install Flutter 3.50.0 for this locked project"'
-flutter config --enable-swift-package-manager
 flutter pub get --enforce-lockfile
 
 if [[ "$mode" == unsigned ]]; then

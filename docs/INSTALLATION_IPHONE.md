@@ -45,7 +45,7 @@ Les vocaux et fichiers attendent une liaison directe, sans relais ni LoRa. Le di
 
 - `Info.plist` : Bluetooth, caméra et microphone, descriptions françaises ; pas de mode audio en arrière-plan ni d’exception réseau HTTP générale.
 - `Runner.entitlements` : groupe Keychain lié au Bundle ID ; le coffre est exclu des sauvegardes par `AppDelegate.swift`.
-- `ios/Podfile` : complément CocoaPods pour PCM, avec le mécanisme Flutter qui évite de doubler les plugins déjà pris en charge par Swift Package Manager.
+- `ios/Podfile` et `pubspec.yaml` : intégration CocoaPods des plugins natifs. Le contrôle Xcode du 17 novembre a révélé un chemin de binaire invalide dans le paquet Swift de `opus_codec_ios` 3.0.5 ; Swift Package Manager est donc désactivé pour ce projet, selon le mécanisme de compatibilité Flutter. Réévaluer ce réglage lors de la mise à niveau du plugin et du SDK ; les hooks natifs de `path_provider_foundation` restent gérés par Dart.
 - `Flutter/Debug.xcconfig` et `Release.xcconfig` : inclusion des réglages Pods et ancrage du symbole Opus utilisé à travers FFI pour conserver la dépendance dynamique. Le workflow vérifie sa présence effective dans le bundle.
 - `tool/build_ios.sh`, `tool/verify_ios_bundle.py`, `integration_test/ios_smoke_test.dart` : fabrication et contrôles natifs. Un fichier source configuré et une analyse Dart réussie ne constituent pas une compilation Xcode réussie.
 

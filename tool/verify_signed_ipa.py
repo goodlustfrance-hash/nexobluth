@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory(prefix='nexobluth-ipa-', dir=os.environ['RUNNER
     assert entitlements.get('beta-reports-active') is True
     assert entitlements['keychain-access-groups'] == [f'{TEAM_ID}.{BUNDLE_ID}']
     prefix = root / 'signer-'
-    output('codesign', '-d', '--extract-certificates', str(prefix), str(app))
+    output('codesign', '-d', f'--extract-certificates={prefix}', str(app))
     assert hashlib.sha1(Path(str(prefix) + '0').read_bytes()).hexdigest().upper() == CERTIFICATE_SHA1
     subprocess.run(['python3', 'tool/verify_ios_bundle.py', str(app)], check=True)
     report = {

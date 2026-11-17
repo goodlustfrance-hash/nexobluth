@@ -1,6 +1,6 @@
 # NexoBluth 2.2
 
-**iPhone depuis Windows :** compilation release et test natif Opus/PCM sur simulateur réussis le 17 novembre 2026 via le Mac hébergé GitHub Actions. Voir [INSTALLATION_IPHONE.md](docs/INSTALLATION_IPHONE.md). Cible iOS 15+ ; le bundle est non signé, et la signature Apple ainsi que les essais matériels restent nécessaires avant distribution.
+**iPhone depuis Windows :** IPA **2.2.0 (8) compilée et signée Apple**, contrôles de signature et d’Opus réussis sur macOS hébergé. Voir [INSTALLATION_IPHONE.md](docs/INSTALLATION_IPHONE.md) et [SIGNATURE_IPHONE.md](docs/SIGNATURE_IPHONE.md). Cible iOS 15+ ; chargement TestFlight et essais sur de vrais iPhone encore nécessaires.
 
 La 2.2 ajoute **les messages vocaux enregistrés et le talkie-walkie en direct**, chiffrés sur Bluetooth. Voir [le guide vocal](docs/VOIX.md) pour les deux parcours et leurs tests. Le direct est une fonction de développement : sa fluidité sur Samsung/Honor et iPhone reste à mesurer sur matériel.
 

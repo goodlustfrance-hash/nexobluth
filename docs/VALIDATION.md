@@ -1,10 +1,23 @@
-# Validation de NexoBluth 2.2 — 16 novembre 2026
+# Validation de NexoBluth 2.2 — 16 et 17 novembre 2026
+
+## IPA iPhone signée — 17 novembre 2026
+
+[Compilation signée nº 4 réussie](https://github.com/goodlustfrance-hash/nexobluth/actions/runs/44003453281), commit `141dd6d90c6691a73d84f97aff498fce9626e046`, durée totale 2 min 47 s. Version **2.2.0 (8)**, minimum iOS 15.0, équipe `7G674CY6CW`, Bundle ID `com.nexobluth.nexobluth`.
+
+- Analyse : aucun problème ; 67 tests Flutter réussis, et contrôles Python du profil réussis (profil valide et neuf cas refusés).
+- Import du certificat Apple Distribution et de sa clé privée : réussi. Profil `NexoBluth App Store`, UUID `4955bb8c-5d3f-46da-80fc-e84053d5b149` ; certificat SHA-1 `1D403569E907EA28A095A3565498E4D9FC3BEBCF`.
+- Compilation de l'archive, export IPA App Store, `codesign --verify --deep --strict`, vérification du certificat feuille, du profil embarqué, des droits Keychain/TestFlight, des permissions et des symboles/liaisons Opus : tous réussis.
+- Nettoyage du trousseau et des profils temporaires sur le Mac : réussi. Les trois secrets GitHub restent disponibles pour les compilations manuelles ultérieures, conformément à l'autorisation du propriétaire.
+- Artefact GitHub nº `14293900899`, `NexoBluth-iOS-SIGNED-4`, **65 197 246 octets**, SHA-256 `d0206eef5b90ceb866807609518422a2802cb6892372b8e3cdf14310701d26f1`, téléchargé et comparé à l'empreinte GitHub. Il contient l'IPA, les dSYM et le rapport de validation.
+- IPA extraite : `artifacts/NexoBluth-2.2.0-build8-AppStore.ipa`, **24 719 502 octets**, SHA-256 `4c21b88990d3a66313f9042f1a6f34bc8bfad250f0545bafb9f02f87dd409212`. Intégrité ZIP, empreinte et métadonnées du bundle revérifiées sous Windows. Rapport : `artifacts/NexoBluth-iOS-build8-validation.json`.
+
+**L'IPA n'a pas été envoyée à Apple.** La fiche App Store Connect, le chargement TestFlight et les essais Bluetooth/microphone/haut-parleur sur un vrai iPhone avec Samsung/Honor restent à réaliser. L'IPA de distribution App Store ne s'installe pas directement par ouverture du fichier. Guide : [SIGNATURE_IPHONE.md](SIGNATURE_IPHONE.md).
 
 ## Préparation iOS — 17 novembre 2026
 
 L’utilisateur confirme la mise à jour Samsung avec conservation des messages et le fonctionnement du Honor après mise à jour. Il souhaite une distribution iPhone, sans disposer lui-même d’un Mac ni d’un iPhone, et indique un abonnement Apple Developer actif. Cette déclaration ne remplace pas les mesures audio/radio.
 
-Ajouts : Podfile iOS 15, inclusions Pods et ancrage de liaison Opus dans les configurations Xcode ; workflow macOS manuel, vérification du bundle et test d’intégration iOS du codec/PCM. `flutter analyze --no-pub` : aucun problème. Les résultats natifs observés sur le Mac hébergé sont consignés ci-dessous ; la signature et la distribution restent à effectuer.
+Ajouts de cette première étape : Podfile iOS 15, inclusions Pods et ancrage de liaison Opus dans les configurations Xcode ; workflow macOS manuel, vérification du bundle et test d’intégration iOS du codec/PCM. `flutter analyze --no-pub` : aucun problème. Les résultats natifs de ce premier contrôle sont consignés ci-dessous ; la signature réalisée ensuite est décrite en tête de document.
 
 Après ajout de la dépendance `integration_test` du SDK : **67 tests locaux réussis**. Syntaxes Python, Bash (script et blocs du workflow), YAML et plist vérifiées. Archive dédiée `artifacts/NexoBluth-v2.2-iOS-source.zip` ; l’APK Android déjà installée reste conservée.
 
@@ -19,7 +32,7 @@ Après ajout de la dépendance `integration_test` du SDK : **67 tests locaux ré
 - Artefact récupéré : `artifacts/NexoBluth-iOS-UNSIGNED-4.zip`, **10 523 600 octets**, SHA-256 `81c041acf66674cca938babefcda35fb78539c8ffb80487205196c7dc64bc755`. Empreinte comparée à GitHub, intégrité des deux ZIP et métadonnées plist revérifiées sous Windows. Copie GitHub conservée jusqu’au 24 novembre ; copie locale conservée dans le projet.
 - Le paquet Swift d’`opus_codec_ios` 3.0.5 présente un chemin de XCFramework invalide avec cette version de Flutter. Le projet sélectionne son intégration **CocoaPods** via `flutter.config.enable-swift-package-manager: false`. Aucun paquet du cache Pub n’a été modifié.
 
-**Bundle non signé, non installable directement sur iPhone.** La signature Apple, TestFlight et les essais sur un vrai iPhone avec Samsung/Honor restent à réaliser. Le succès du simulateur ne valide pas les échanges radio, le microphone, le haut-parleur, la portée ou l’autonomie.
+**Cet ancien bundle non signé n'est pas installable directement sur iPhone.** L'IPA signée ultérieure est décrite en tête de document. Le succès du simulateur ne valide pas les échanges radio, le microphone, le haut-parleur, la portée ou l’autonomie.
 
 ## Version 2.2.0+4 : vocaux et talkie-walkie
 

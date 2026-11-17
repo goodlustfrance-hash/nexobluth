@@ -10,7 +10,7 @@ L’APK Android ne s’installe pas sur iPhone. La fabrication iOS utilise Xcode
 
 ## Première étape : compilation sans certificat
 
-**Réalisée le 17 novembre 2026 :** [contrôle nº 4 réussi](https://github.com/goodlustfrance-hash/nexobluth/actions/runs/43996364636), compilation iPhone release et test natif Opus/PCM sur simulateur iPhone 17 Pro. Résultats et empreinte du bundle non signé dans [VALIDATION.md](VALIDATION.md). La prochaine étape est la configuration de la signature Apple.
+**Réalisée le 17 novembre 2026 :** [contrôle nº 4 réussi](https://github.com/goodlustfrance-hash/nexobluth/actions/runs/43996364636), compilation iPhone release et test natif Opus/PCM sur simulateur iPhone 17 Pro. Résultats et empreinte du bundle non signé dans [VALIDATION.md](VALIDATION.md). Cette première étape est désormais complétée par une IPA signée ci-dessous.
 
 Le workflow `.github/workflows/ios-check.yml` est uniquement déclenché manuellement depuis **GitHub → dépôt privé NexoBluth → Actions → NexoBluth iOS - compilation et test natif → Run workflow**. Il ne demande aucun secret Apple et n’envoie rien à App Store Connect.
 
@@ -22,11 +22,11 @@ Le dépôt doit contenir les sources extraites à sa racine, y compris `.github`
 
 ## Distribution avec le compte Apple actif
 
-Le Bundle ID et le certificat de distribution ont été enregistrés, et le profil App Store correspondant a été vérifié le 17 novembre 2026. La procédure de compilation signée, les secrets nécessaires et les contrôles sont décrits dans [SIGNATURE_IPHONE.md](SIGNATURE_IPHONE.md).
+**IPA signée 2.2.0 (8) disponible :** [compilation réussie](https://github.com/goodlustfrance-hash/nexobluth/actions/runs/44003453281). Le Bundle ID, le certificat et le profil sont configurés ; les trois secrets GitHub ont été enregistrés avec l'accord du propriétaire. La procédure et les contrôles sont décrits dans [SIGNATURE_IPHONE.md](SIGNATURE_IPHONE.md). Cette IPA App Store doit encore être chargée dans App Store Connect avant installation via TestFlight ; elle ne s'installe pas en ouvrant simplement le fichier sur un iPhone.
 
-1. Dans Apple Developer / App Store Connect, réserver un identifiant explicite disponible et créer la fiche iOS **NexoBluth**. Le projet propose `com.nexobluth.nexobluth`, mais cet identifiant doit appartenir à l’équipe Apple avant de l’utiliser. L’identifiant Android n’a pas besoin de changer si Apple en impose un autre.
+1. Dans App Store Connect, créer la fiche iOS **NexoBluth** en choisissant l'identifiant déjà enregistré `com.nexobluth.nexobluth`, équipe `7G674CY6CW`.
 2. Configurer la signature de distribution dans le service de compilation : équipe Apple, identifiant, certificat et profil correspondant, ou intégration App Store Connect permettant leur gestion. Les clés `.p8`, certificats `.p12` et mots de passe doivent être saisis dans son stockage de secrets, jamais dans le dépôt ni dans une conversation.
-3. Construire l’archive et l’IPA signées. `bash tool/build_ios.sh archive` prépare cette construction sur un Mac dont Xcode est déjà configuré pour l’équipe. Le script ne crée pas de compte, ne devine pas l’équipe et ne publie rien.
+3. Pour reproduire la construction signée depuis Windows, lancer le workflow manuel `ios-sign.yml`. L'IPA 2.2.0 (8) est déjà fabriquée et contrôlée ; les fichiers et empreintes sont dans `artifacts`. Sur un Mac déjà configuré pour l'équipe, `bash tool/build_ios.sh archive` permet aussi de préparer une archive. Aucun de ces parcours n'envoie automatiquement la version chez Apple.
 4. Charger la version signée dans App Store Connect, renseigner les informations de test et répondre aux questions de chiffrement. **Ne pas déclarer automatiquement le chiffrement exempt** : NexoBluth utilise des bibliothèques cryptographiques et un protocole applicatif propres à ce projet.
 5. Inviter un testeur possédant un iPhone. Les tests externes peuvent nécessiter une revue Apple. Le testeur installe TestFlight puis NexoBluth depuis l’invitation ; aucune APK, aucun câble vers votre PC Windows n’est nécessaire pour cette installation.
 6. Une version TestFlight expire au bout de 90 jours. La publication durable passe par la validation App Store et l’entretien de l’application. Aucune invitation ni publication n’est envoyée automatiquement par les scripts fournis.

@@ -25,11 +25,12 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: flutter/flutter
-          ref: ab2912035e160d9cad6306df307576da6128ebdb
+          ref: refs/tags/3.50.0
           path: .tooling/flutter
           persist-credentials: false
       - name: Outils Apple et Flutter
         run: |
+          test "$(git -C .tooling/flutter rev-parse HEAD)" = "ab2912035e160d9cad6306df307576da6128ebdb"
           echo "$GITHUB_WORKSPACE/.tooling/flutter/bin" >> "$GITHUB_PATH"
           echo "PUB_CACHE=$RUNNER_TEMP/nexobluth-pub-cache" >> "$GITHUB_ENV"
           .tooling/flutter/bin/flutter config --no-analytics --enable-swift-package-manager

@@ -4,9 +4,22 @@
 
 L’utilisateur confirme la mise à jour Samsung avec conservation des messages et le fonctionnement du Honor après mise à jour. Il souhaite une distribution iPhone, sans disposer lui-même d’un Mac ni d’un iPhone, et indique un abonnement Apple Developer actif. Cette déclaration ne remplace pas les mesures audio/radio.
 
-Ajouts : Podfile iOS 15, inclusions Pods et ancrage de liaison Opus dans les configurations Xcode ; workflow macOS manuel, vérification du bundle et test d’intégration iOS du codec/PCM. `flutter analyze --no-pub` : aucun problème. La compilation Xcode, l’exécution du test iOS, la signature et la distribution restent distinctes des contrôles effectués sous Windows et doivent être consignées après exécution effective.
+Ajouts : Podfile iOS 15, inclusions Pods et ancrage de liaison Opus dans les configurations Xcode ; workflow macOS manuel, vérification du bundle et test d’intégration iOS du codec/PCM. `flutter analyze --no-pub` : aucun problème. Les résultats natifs observés sur le Mac hébergé sont consignés ci-dessous ; la signature et la distribution restent à effectuer.
 
 Après ajout de la dépendance `integration_test` du SDK : **67 tests locaux réussis**. Syntaxes Python, Bash (script et blocs du workflow), YAML et plist vérifiées. Archive dédiée `artifacts/NexoBluth-v2.2-iOS-source.zip` ; l’APK Android déjà installée reste conservée.
+
+### Compilation et test natif iOS réussis
+
+[Contrôle GitHub Actions nº 4](https://github.com/goodlustfrance-hash/nexobluth/actions/runs/43996364636), terminé avec succès le 17 novembre 2026, commit `c791c652b1544cbcc326e174d624bf8c367addc1`. Machine macOS 26 ARM64, Xcode 26.6 (17F113), Flutter 3.50.0 au commit vérifié `ab2912035e160d9cad6306df307576da6128ebdb`.
+
+- Analyse Dart : aucun problème ; suite de tests : 67 succès rapportés. Le cas natif spécifique à Windows retourne sans exécution sur macOS ; la preuve du codec iOS est le test d’intégration distinct ci-dessous.
+- Compilation release pour iPhone ARM64 **réussie**, `Runner.app` annoncé à 25,7 MB. Version `2.2.0` (4), Bundle ID `com.nexobluth.nexobluth`, minimum iOS `15.0`.
+- Vérification sur Mac des descriptions de permissions, du bundle, des symboles Opus et de sa dépendance de chargement dynamique : **réussie**.
+- `integration_test/ios_smoke_test.dart` sur simulateur **iPhone 17 Pro** : **réussi**. Chargement réel d’Opus et initialisation du composant PCM, encodage/décodage de 640 échantillons. Aucune capture micro, émission de son ni radio Bluetooth testée par ce scénario.
+- Artefact récupéré : `artifacts/NexoBluth-iOS-UNSIGNED-4.zip`, **10 523 600 octets**, SHA-256 `81c041acf66674cca938babefcda35fb78539c8ffb80487205196c7dc64bc755`. Empreinte comparée à GitHub, intégrité des deux ZIP et métadonnées plist revérifiées sous Windows. Copie GitHub conservée jusqu’au 24 novembre ; copie locale conservée dans le projet.
+- Le paquet Swift d’`opus_codec_ios` 3.0.5 présente un chemin de XCFramework invalide avec cette version de Flutter. Le projet sélectionne son intégration **CocoaPods** via `flutter.config.enable-swift-package-manager: false`. Aucun paquet du cache Pub n’a été modifié.
+
+**Bundle non signé, non installable directement sur iPhone.** La signature Apple, TestFlight et les essais sur un vrai iPhone avec Samsung/Honor restent à réaliser. Le succès du simulateur ne valide pas les échanges radio, le microphone, le haut-parleur, la portée ou l’autonomie.
 
 ## Version 2.2.0+4 : vocaux et talkie-walkie
 

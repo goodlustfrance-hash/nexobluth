@@ -10,6 +10,8 @@ L’APK Android ne s’installe pas sur iPhone. La fabrication iOS utilise Xcode
 
 ## Première étape : compilation sans certificat
 
+**Réalisée le 17 novembre 2026 :** [contrôle nº 4 réussi](https://github.com/goodlustfrance-hash/nexobluth/actions/runs/43996364636), compilation iPhone release et test natif Opus/PCM sur simulateur iPhone 17 Pro. Résultats et empreinte du bundle non signé dans [VALIDATION.md](VALIDATION.md). La prochaine étape est la configuration de la signature Apple.
+
 Le workflow `.github/workflows/ios-check.yml` est uniquement déclenché manuellement depuis **GitHub → dépôt privé NexoBluth → Actions → NexoBluth iOS - compilation et test natif → Run workflow**. Il ne demande aucun secret Apple et n’envoie rien à App Store Connect.
 
 Il installe Flutter 3.50.0 au commit exact, résout `pubspec.lock`, lance l’analyse et les tests, compile la version release ARM64 sans signature et vérifie les permissions et symboles du codec. Il démarre ensuite un simulateur iPhone et exécute `integration_test/ios_smoke_test.dart` : chargement du codec Opus et du composant PCM réels, encodage/décodage d’une trame. Ce test n’ouvre pas le micro, n’émet pas de son et ne prétend pas tester Bluetooth.

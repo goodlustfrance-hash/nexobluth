@@ -1,6 +1,6 @@
 # NexoBluth 2.2
 
-**iPhone depuis Windows :** préparation d’un dépôt privé et d’une compilation macOS hébergée, avec test natif du codec et du composant PCM. Voir [INSTALLATION_IPHONE.md](docs/INSTALLATION_IPHONE.md). Cible iOS 15+, signature Apple et essais matériels nécessaires avant distribution.
+**iPhone depuis Windows :** compilation release et test natif Opus/PCM sur simulateur réussis le 17 novembre 2026 via le Mac hébergé GitHub Actions. Voir [INSTALLATION_IPHONE.md](docs/INSTALLATION_IPHONE.md). Cible iOS 15+ ; le bundle est non signé, et la signature Apple ainsi que les essais matériels restent nécessaires avant distribution.
 
 La 2.2 ajoute **les messages vocaux enregistrés et le talkie-walkie en direct**, chiffrés sur Bluetooth. Voir [le guide vocal](docs/VOIX.md) pour les deux parcours et leurs tests. Le direct est une fonction de développement : sa fluidité sur Samsung/Honor et iPhone reste à mesurer sur matériel.
 
@@ -25,7 +25,7 @@ Les conversations sont individuelles. Les groupes, appels simultanés dans les d
 
 ## Commencer
 
-L’APK de mise à jour est `artifacts/NexoBluth-v2.2-android.apk`. Installer sur **les deux téléphones sans désinstaller l’ancienne version**. Voir [les tests vocaux](docs/VOIX.md), [l’installation et le test des fichiers](docs/INSTALLATION_ANDROID.md) et les résultats de compilation dans [VALIDATION](docs/VALIDATION.md). Le projet iOS est fourni en source et attend une compilation sur Mac.
+L’APK de mise à jour est `artifacts/NexoBluth-v2.2-android.apk`. Installer sur **les deux téléphones sans désinstaller l’ancienne version**. Voir [les tests vocaux](docs/VOIX.md), [l’installation et le test des fichiers](docs/INSTALLATION_ANDROID.md) et les résultats de compilation dans [VALIDATION](docs/VALIDATION.md). Le bundle iOS non signé est conservé dans `artifacts/NexoBluth-iOS-UNSIGNED-4.zip` ; il ne s’installe pas directement sur iPhone.
 
 1. Lire [l’architecture et le protocole](docs/ARCHITECTURE.md), puis [la validation](docs/VALIDATION.md).
 2. Installer l’app sur deux téléphones réels à l’aide des commandes ci-dessous.
@@ -95,7 +95,7 @@ $env:ANDROID_HOME = Join-Path (Get-Location) '.tooling/android-sdk'
 
 Pour Android, installer Android Studio, le SDK et un JDK compatible avec le modèle Flutter utilisé. `flutter doctor -v` indique les composants manquants. `flutter build apk --release` génère une APK ; le projet utilise encore la signature de développement et doit recevoir une signature dédiée avant diffusion publique.
 
-Pour iOS, utiliser **macOS + Xcode**, ouvrir `ios/Runner.xcworkspace`, configurer la Team et un Bundle ID disponible. Vérifier la capacité Keychain Sharing et `Runner/Runner.entitlements` pour les trois configurations. Exécuter sur iPhone réel. Le modèle utilise Swift Package Manager ; les plugins incompatibles nécessitent le mécanisme CocoaPods configuré par Flutter. Une IPA iOS ne peut pas être construite sur cet hôte Windows.
+Pour iOS, utiliser **macOS + Xcode** localement ou sur le Mac hébergé, ouvrir `ios/Runner.xcworkspace`, configurer la Team et un Bundle ID disponible. Vérifier la capacité Keychain Sharing et `Runner/Runner.entitlements` pour les trois configurations. Exécuter sur iPhone réel. Ce projet sélectionne CocoaPods pour contourner le défaut du paquet Swift d’Opus 3.0.5 ; voir [le guide iPhone](docs/INSTALLATION_IPHONE.md). Une IPA iOS ne peut pas être construite directement sur cet hôte Windows.
 
 Contrôles et aperçus :
 

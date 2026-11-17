@@ -2,6 +2,8 @@
 
 Préparation du 17 novembre 2026. Pays de premiers tests confirmés par le propriétaire : **France, Maroc et États-Unis**. Ce document rassemble les faits techniques et les prochaines démarches ; il ne constitue ni une attestation signée, ni un récépissé ANSSI, ni un classement américain CCATS, ni une autorisation marocaine.
 
+Le propriétaire confirme ne disposer d’aucun document de conformité pour NexoBluth. Il s’agit donc d’un premier dossier, à constituer. La page officielle de création de compte a été ouverte ; la connexion et la confirmation des informations légales restent à effectuer par le propriétaire. Aucune démarche authentifiée ANSSI n’a encore été créée ou déposée.
+
 ## Situation Apple vérifiée
 
 Le build iOS est techniquement valide dans TestFlight. L’état « Informations manquantes » correspond à la déclaration de chiffrement. Dans **Gérer**, le parcours des algorithmes standard hors chiffrement Apple, suivi de **France : Oui**, impose une pièce justificative. Dans **Informations sur l’app → Documents sur le chiffrement des apps → Charger**, Apple demande successivement l’objectif de l’app, le type d’algorithmes et la distribution en France.
@@ -40,6 +42,10 @@ Le choix « standard » a servi à préparer le parcours correspondant aux primi
 
 La taille d’une graine X25519/Ed25519 ne doit pas être présentée comme une sécurité symétrique de 256 bits. Le détail des clés, nonces, en-têtes et limites est dans la brochure technique générée à partir du code.
 
+Le formulaire vierge officiel a été téléchargé et lu le 17 novembre 2026 : sept pages, sans champ PDF interactif. Dans les choix proposés, la catégorie fonctionnelle à préparer est **Envoi, stockage, réception d’informations**. Pour les protocoles, choisir **Autre(s)** puis décrire les protocoles NexoBluth ; la voix sur Bluetooth n’est pas une implémentation SIP/RTP. La variante iOS décrite est un **logiciel** ; l’accessoire radio LoRa n’est pas inclus dans le binaire déclaré. Les fonctions cryptographiques proposées correspondent à **Authentification, Intégrité, Confidentialité et Signature**.
+
+Ne pas inventer de SIRET pour une société étrangère. La dénomination et l’identité du compte Apple ne prouvent pas les coordonnées légales, l’habilitation du signataire ou la qualité de fabricant. La date de chargement de l’IPA n’est pas une date de mise sur le marché à recopier automatiquement.
+
 ## Documents préparés localement
 
 - `output/pdf/NexoBluth-2.2.0-brochure-produit.pdf` : présentation du produit, une page.
@@ -51,6 +57,8 @@ Ces brochures sont des pièces préparatoires. Elles ne remplacent pas le formul
 ## France : procédure officielle actuelle
 
 La démarche ANSSI est disponible sur [demarche.numerique.gouv.fr](https://demarche.numerique.gouv.fr/commencer/declaration-relative-a-un-moyen-de-cryptologie). La notice datée du 31 mars 2026 décrit le formulaire en ligne et distingue l’accusé de dépôt de l’attestation de déclaration délivrée après acceptation.
+
+Le [formulaire vierge officiel](https://demarche.numerique.gouv.fr/commencer/declaration-relative-a-un-moyen-de-cryptologie/dossier_vide) est conservé dans `artifacts/conformite/ANSSI-formulaire-vierge-officiel.pdf` pour préparer la saisie. Cette copie vierge ne constitue pas un dossier enregistré et ne doit pas être téléversée chez Apple comme preuve d’une déclaration accomplie.
 
 Les brochures produit et technique sont prêtes. Il reste à confirmer le bénéficiaire/fabricant, ses coordonnées officielles, la personne responsable et la date de mise sur le marché. Pour une première déclaration d’une société étrangère, préparer le document d’immatriculation équivalent au Kbis et une présentation de la société. Le modèle d’attestation à compléter et signer se télécharge dans le formulaire officiel ; ne pas en inventer un document officiel de remplacement.
 

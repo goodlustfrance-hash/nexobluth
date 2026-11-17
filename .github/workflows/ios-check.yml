@@ -17,7 +17,6 @@ jobs:
     env:
       CI: 'true'
       COCOAPODS_DISABLE_STATS: 'true'
-      PUB_CACHE: ${{ runner.temp }}/nexobluth-pub-cache
     steps:
       - uses: actions/checkout@v6
         with:
@@ -32,6 +31,7 @@ jobs:
       - name: Outils Apple et Flutter
         run: |
           echo "$GITHUB_WORKSPACE/.tooling/flutter/bin" >> "$GITHUB_PATH"
+          echo "PUB_CACHE=$RUNNER_TEMP/nexobluth-pub-cache" >> "$GITHUB_ENV"
           .tooling/flutter/bin/flutter config --no-analytics --enable-swift-package-manager
           .tooling/flutter/bin/flutter precache --ios
           xcodebuild -version
@@ -77,3 +77,4 @@ jobs:
             artifacts/iOS-UNSIGNED-LIRE.txt
           retention-days: 7
           if-no-files-found: error
+

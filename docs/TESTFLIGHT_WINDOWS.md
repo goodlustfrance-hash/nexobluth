@@ -10,6 +10,8 @@ L'IPA **2.2.0 (8)** issue de la compilation signée nº 4 a été envoyée direc
 
 TestFlight affiche **Informations manquantes** pour le build 8 : le bouton **Gérer** ouvre le questionnaire **Documents sur le chiffrement des apps**. Aucune réponse d'exemption n'a été enregistrée. Le build est techniquement valide, mais pas encore disponible pour les testeurs.
 
+Les premiers testeurs sont prévus en France, au Maroc et aux États-Unis. Le parcours Apple avec France = Oui exige une pièce française. Deux brochures et les réponses techniques ont été préparées ; voir [CHIFFREMENT_TESTFLIGHT.md](CHIFFREMENT_TESTFLIGHT.md). La déclaration définitive et les classifications applicables restent à compléter avec les justificatifs du propriétaire.
+
 Ce chargement ne publie pas l'application sur l'App Store, ne soumet pas de revue bêta et n'invite aucun testeur. Les déclarations de chiffrement et les essais sur un vrai iPhone restent des étapes distinctes.
 
 ## Clé d'accès

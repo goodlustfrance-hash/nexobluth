@@ -1,0 +1,87 @@
+# Dossier de chiffrement NexoBluth 2.2.0 (8)
+
+Préparation du 17 novembre 2026. Pays de premiers tests confirmés par le propriétaire : **France, Maroc et États-Unis**. Ce document rassemble les faits techniques et les prochaines démarches ; il ne constitue ni une attestation signée, ni un récépissé ANSSI, ni un classement américain CCATS, ni une autorisation marocaine.
+
+## Situation Apple vérifiée
+
+Le build iOS est techniquement valide dans TestFlight. L’état « Informations manquantes » correspond à la déclaration de chiffrement. Dans **Gérer**, le parcours des algorithmes standard hors chiffrement Apple, suivi de **France : Oui**, impose une pièce justificative. Dans **Informations sur l’app → Documents sur le chiffrement des apps → Charger**, Apple demande successivement l’objectif de l’app, le type d’algorithmes et la distribution en France.
+
+À l’étape 3, le document explicitement demandé est le **formulaire français de déclaration et demande d’autorisation d’opérations relatives à un moyen de cryptologie**. Le bouton Enregistrer reste désactivé tant qu’aucune pièce n’est jointe. Aucune déclaration définitive n’a été soumise, aucun fichier non officiel n’a été présenté comme récépissé et aucun code d’exemption n’a été ajouté à l’IPA.
+
+Le choix « standard » a servi à préparer le parcours correspondant aux primitives effectivement présentes. **Il ne tranche pas la classification réglementaire du protocole propre à NexoBluth.** Cette qualification doit être vérifiée avant le dépôt définitif ; elle peut modifier les documents américains à joindre.
+
+## Texte de présentation préparé pour Apple
+
+261 caractères, dans la limite de 300 affichée par le formulaire :
+
+> NexoBluth permet d’échanger hors Internet des textes, fichiers, vocaux et de l’audio en direct via Bluetooth. Les contenus sont chiffrés de bout en bout. Les textes peuvent être relayés entre appareils ou via un boîtier Meshtastic/LoRa. Aucun compte ni serveur.
+
+## Réponses techniques à reporter dans le formulaire ANSSI
+
+| Champ | Valeur préparée |
+| --- | --- |
+| Nature du moyen | Logiciel, application mobile Android / iOS |
+| Marque et dénomination du produit | NexoBluth |
+| Version décrite | 2.2.0, build iOS 8 |
+| Référence | Bundle ID `com.nexobluth.nexobluth`, SKU `NEXOBLUTH-IOS` |
+| Fonction principale | Communications interpersonnelles privées : textes, fichiers et audio sur des liaisons radio locales |
+| Description générale | Messagerie sans serveur applicatif, échanges Bluetooth LE, relais différés de textes et extension matérielle Meshtastic/LoRa pour les textes |
+| Fonctions cryptographiques | Confidentialité des contenus transmis et stockés, authentification, intégrité, signatures applicatives |
+| Protocoles | Formats propres au projet : enveloppes NexoBluth v2, fichiers v1, audio direct v1 ; Bluetooth LE/GATT ; PhoneAPI Meshtastic pour l’extension |
+| AES | AES-256 en mode GCM, nonce 96 bits, tag 128 bits ; données, fichiers, audio, coffre |
+| X25519 | Accord de secret sur Curve25519, représentations de clés sur 32 octets |
+| Ed25519 | Signature des enveloppes ; graines et clés publiques de 32 octets, signatures de 64 octets |
+| HKDF | HKDF-SHA256, dérivation de clés de 32 octets, séparées par contexte et usage |
+| HMAC | HMAC-SHA256 pour les contrôles, clés et résultats de 32 octets |
+| Hachage | SHA-256 pour les empreintes ; identifiants de contacts/enveloppes tronqués à 16 octets |
+| Bibliothèque applicative | `cryptography` 2.9.0 ; stockage de clés natif via `flutter_secure_storage` 11.2.0 |
+| Prétraitement | Texte UTF-8 ; vocaux AAC/M4A ; audio direct Opus ; blocs de fichiers de 4 096 octets maximum |
+| Post-traitement | Encapsulation et fragmentation radio ; vérification avant déchiffrement/réassemblage |
+
+La taille d’une graine X25519/Ed25519 ne doit pas être présentée comme une sécurité symétrique de 256 bits. Le détail des clés, nonces, en-têtes et limites est dans la brochure technique générée à partir du code.
+
+## Documents préparés localement
+
+- `output/pdf/NexoBluth-2.2.0-brochure-produit.pdf` : présentation du produit, une page.
+- `output/pdf/NexoBluth-2.2.0-brochure-technique-chiffrement.pdf` : fonctions cryptographiques, trois pages.
+- `tool/build_crypto_documents.py` : générateur reproductible avec ReportLab ; les quatre pages ont été rendues et inspectées.
+
+Ces brochures sont des pièces préparatoires. Elles ne remplacent pas le formulaire et l’attestation de bonne foi signée du déclarant, ni les documents délivrés par une administration. Elles ne contiennent aucune clé privée ou donnée de conversation. Les dossiers `output`, `tmp` et `artifacts` sont exclus des sources distribuées ; conserver les documents administratifs personnels hors du dépôt.
+
+## France : procédure officielle actuelle
+
+La démarche ANSSI est disponible sur [demarche.numerique.gouv.fr](https://demarche.numerique.gouv.fr/commencer/declaration-relative-a-un-moyen-de-cryptologie). La notice datée du 31 mars 2026 décrit le formulaire en ligne et distingue l’accusé de dépôt de l’attestation de déclaration délivrée après acceptation.
+
+Les brochures produit et technique sont prêtes. Il reste à confirmer le bénéficiaire/fabricant, ses coordonnées officielles, la personne responsable et la date de mise sur le marché. Pour une première déclaration d’une société étrangère, préparer le document d’immatriculation équivalent au Kbis et une présentation de la société. Le modèle d’attestation à compléter et signer se télécharge dans le formulaire officiel ; ne pas en inventer un document officiel de remplacement.
+
+Le compte éditeur Apple est **Software4u LLC**. Cela ne suffit pas à établir son adresse légale, son numéro d’immatriculation, le pays d’origine du moyen ou l’habilitation du signataire : ces informations doivent provenir du propriétaire et de ses pièces officielles. Aucun dépôt ANSSI ni signature n’a été effectué.
+
+Après déclaration, conserver le formulaire déposé et les documents ANSSI, puis joindre à Apple les justificatifs pertinents demandés. L’examen Apple et l’instruction ANSSI sont distincts ; aucune disponibilité immédiate de TestFlight n’est promise.
+
+## États-Unis : point de classification à examiner
+
+Les primitives AES-GCM, X25519, Ed25519 et HKDF sont publiées. En revanche, les formats d’enveloppes et de négociation NexoBluth sont propres au projet et le dépôt des sources est privé. Le BIS inclut certains protocoles propriétaires ou non publiés dans sa définition de « non-standard cryptography ». **Il n’est donc pas établi que NexoBluth relève d’une simple auto-classification.** Faire confirmer l’ECCN, l’éligibilité ENC et l’éventuel besoin de CCATS par le BIS ou un spécialiste export, avec la brochure technique. Ne pas déclarer arbitrairement un numéro CCATS, une exemption ou la catégorie 5D992.c.
+
+Question technique préparée, non envoyée :
+
+> NexoBluth 2.2.0 is a consumer offline messaging application using published AES-256-GCM, X25519, Ed25519, HKDF-SHA256 and HMAC-SHA256 primitives from a third-party library. It implements application-specific sealed-envelope, file-transfer and voice-session formats. Its source repository is private and public availability of the complete protocol has not been established. Please confirm whether the product is described by EAR 740.17(b)(3)(ii), the applicable ECCN, and whether a BIS classification request is required before distribution through Apple TestFlight to France and Morocco, alongside domestic US testing.
+
+La présence de testeurs aux États-Unis ne supprime pas les formalités liées aux destinations françaises et marocaines.
+
+## Maroc : vérifier l’opération et les dispenses
+
+La DGSSI distingue les régimes de déclaration et d’autorisation, avec des dispenses dans l’annexe 6 du décret 2-22-687. Cette annexe mentionne notamment certaines importations pour usage personnel, développement, validation ou démonstration. **L’applicabilité de cette dispense aux opérations exactes de NexoBluth n’est pas établie ici** : importation et fourniture ne sont pas interchangeables. Une validation Apple ne vaut pas autorisation marocaine. Faire confirmer la portée des essais envisagés auprès de la DGSSI ou d’un conseil compétent, avant toute affirmation d’exemption ou diffusion plus large.
+
+Question préparée, non envoyée :
+
+> Nous préparons des essais privés au Maroc d’une application iOS de messagerie chiffrée hors Internet, NexoBluth 2.2.0, distribuée par TestFlight par une société dont le compte éditeur Apple est Software4u LLC. Les testeurs téléchargeraient l’app pour valider des échanges Bluetooth. L’application utilise notamment AES-256-GCM et X25519 et ne se limite pas à l’authentification. L’opération envisagée peut-elle relever de la dispense d’importation pour validation prévue à l’annexe 6, IV du décret 2-22-687 ? Quelles formalités s’appliquent à la fourniture de cette bêta aux testeurs ?
+
+## Sources officielles consultées le 17 novembre 2026
+
+- [Apple : documents de conformité selon le chiffrement](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption).
+- [Apple : déterminer et charger les documents](https://developer.apple.com/help/app-store-connect/manage-app-information/determine-and-upload-app-encryption-documentation).
+- [ANSSI : contrôle relatif à un moyen de cryptologie et démarche officielle](https://cyber.gouv.fr/reglementation/reglementation-identite-confiance-numerique/controles-reglementaires-cryptographie/controle-moyen-de-cryptologie/).
+- [ANSSI : notice du formulaire en ligne](https://cyber.gouv.fr/documents/823/260331_Notice_V3.pdf), copie de travail dans `artifacts/conformite/ANSSI-notice-officielle.pdf`.
+- [BIS : ENC 740.17(b)(3), protocoles non standard](https://www.bis.gov/learn-support/encryption-controls/license-exception-enc-740.17-b-3).
+- [DGSSI : contrôle des moyens et prestations de cryptologie](https://www.dgssi.gov.ma/fr/prestations-et-produits-reglementes/).
+- [DGSSI : décret 2-22-687, notamment annexe 6](https://www.dgssi.gov.ma/sites/default/files/legislative/brochure/2024-07/Decree%202-22-687%20in%20french.pdf).

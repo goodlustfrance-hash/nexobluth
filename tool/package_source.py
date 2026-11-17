@@ -14,7 +14,7 @@ if Path(args.name).name != args.name or not args.name.endswith('.zip'):
 output = root / 'artifacts' / args.name
 output.parent.mkdir(exist_ok=True)
 excluded_dirs = {
-    '.git', '.tooling', '.dart_tool', '.idea', 'artifacts', 'build', '.gradle',
+    '.git', '.tooling', '.dart_tool', '.idea', 'artifacts', 'output', 'tmp', 'build', '.gradle',
     '.kotlin', '.cxx', '.symlinks', 'ephemeral', 'Pods', '__pycache__', '.swiftpm', 'xcuserdata',
 }
 excluded_files = {

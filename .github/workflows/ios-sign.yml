@@ -1,0 +1,89 @@
+name: NexoBluth iOS - IPA signee pour TestFlight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexobluth-ios-signing
+  cancel-in-progress: false
+
+jobs:
+  signed-ipa:
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      CI: 'true'
+      COCOAPODS_DISABLE_STATS: 'true'
+    steps:
+      - name: Verifier les trois secrets de signature
+        env:
+          NEXO_IOS_CERTIFICATE_BASE64: ${{ secrets.NEXO_IOS_CERTIFICATE_BASE64 }}
+          NEXO_IOS_CERTIFICATE_PASSWORD: ${{ secrets.NEXO_IOS_CERTIFICATE_PASSWORD }}
+          NEXO_IOS_PROFILE_BASE64: ${{ secrets.NEXO_IOS_PROFILE_BASE64 }}
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          names = ['NEXO_IOS_CERTIFICATE_BASE64', 'NEXO_IOS_CERTIFICATE_PASSWORD', 'NEXO_IOS_PROFILE_BASE64']
+          missing = [name for name in names if not os.environ.get(name)]
+          if missing:
+              sys.exit('Secrets manquants : ' + ', '.join(missing))
+          print('Trois secrets disponibles ; aucune valeur affichee.')
+          PY
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Flutter 3.50.0 exact
+        uses: actions/checkout@v6
+        with:
+          repository: flutter/flutter
+          ref: refs/tags/3.50.0
+          path: .tooling/flutter
+          persist-credentials: false
+      - name: Preparer les outils
+        run: |
+          test "$(git -C .tooling/flutter rev-parse HEAD)" = "ab2912035e160d9cad6306df307576da6128ebdb"
+          echo "$GITHUB_WORKSPACE/.tooling/flutter/bin" >> "$GITHUB_PATH"
+          echo "PUB_CACHE=$RUNNER_TEMP/nexobluth-pub-cache" >> "$GITHUB_ENV"
+          .tooling/flutter/bin/flutter config --no-analytics
+          .tooling/flutter/bin/flutter precache --ios
+          xcodebuild -version
+          pod --version
+      - name: Dependances verrouillees et controles
+        run: |
+          flutter pub get --enforce-lockfile
+          python3 -m unittest discover -s test -p 'ios_profile_test.py' -v
+          flutter analyze --no-pub
+          flutter test --no-pub --reporter expanded
+      - name: Importer la signature dans un trousseau temporaire
+        env:
+          NEXO_IOS_CERTIFICATE_BASE64: ${{ secrets.NEXO_IOS_CERTIFICATE_BASE64 }}
+          NEXO_IOS_CERTIFICATE_PASSWORD: ${{ secrets.NEXO_IOS_CERTIFICATE_PASSWORD }}
+          NEXO_IOS_PROFILE_BASE64: ${{ secrets.NEXO_IOS_PROFILE_BASE64 }}
+        run: python3 tool/ios_signing_ci.py setup
+      - name: Compiler et exporter l IPA App Store
+        run: |
+          flutter build ipa --release --no-pub --build-number="$((GITHUB_RUN_NUMBER + 4))" --export-options-plist="$RUNNER_TEMP/nexobluth-signing/ExportOptions.plist"
+      - name: Verifier la signature et le contenu de l IPA
+        run: python3 tool/verify_signed_ipa.py
+      - name: Preparer les symboles de diagnostic
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent build/ios/archive/Runner.xcarchive/dSYMs artifacts/NexoBluth-iOS-dSYMs.zip
+      - name: Conserver l IPA signee et son rapport
+        uses: actions/upload-artifact@v6
+        with:
+          name: NexoBluth-iOS-SIGNED-${{ github.run_number }}
+          path: |
+            build/ios/ipa/*.ipa
+            artifacts/iOS-signed-validation.json
+            artifacts/NexoBluth-iOS-dSYMs.zip
+          retention-days: 7
+          if-no-files-found: error
+      - name: Effacer le trousseau et les fichiers de signature temporaires
+        if: ${{ always() }}
+        run: |
+          if [ -f tool/ios_signing_ci.py ]; then
+            python3 tool/ios_signing_ci.py cleanup
+          fi

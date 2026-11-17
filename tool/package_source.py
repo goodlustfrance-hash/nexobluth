@@ -28,7 +28,7 @@ with zipfile.ZipFile(output, 'w', compression=zipfile.ZIP_DEFLATED) as z:
         dirs[:] = sorted(d for d in dirs if d not in excluded_dirs)
         for name in sorted(files):
             path = Path(directory) / name
-            if name in excluded_files or path.suffix in {'.iml', '.log', '.jks', '.keystore', '.p8', '.p12', '.mobileprovision', '.cer'}:
+            if name in excluded_files or path.suffix in {'.iml', '.log', '.jks', '.keystore', '.p8', '.p12', '.mobileprovision', '.cer', '.key', '.pem', '.dpapi', '.pfx', '.certSigningRequest'}:
                 continue
             z.write(path, 'NexoBluth/' + path.relative_to(root).as_posix())
 with zipfile.ZipFile(output) as z:

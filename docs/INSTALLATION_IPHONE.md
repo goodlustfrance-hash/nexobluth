@@ -22,6 +22,8 @@ Le dépôt doit contenir les sources extraites à sa racine, y compris `.github`
 
 ## Distribution avec le compte Apple actif
 
+Le Bundle ID et le certificat de distribution ont été enregistrés, et le profil App Store correspondant a été vérifié le 17 novembre 2026. La procédure de compilation signée, les secrets nécessaires et les contrôles sont décrits dans [SIGNATURE_IPHONE.md](SIGNATURE_IPHONE.md).
+
 1. Dans Apple Developer / App Store Connect, réserver un identifiant explicite disponible et créer la fiche iOS **NexoBluth**. Le projet propose `com.nexobluth.nexobluth`, mais cet identifiant doit appartenir à l’équipe Apple avant de l’utiliser. L’identifiant Android n’a pas besoin de changer si Apple en impose un autre.
 2. Configurer la signature de distribution dans le service de compilation : équipe Apple, identifiant, certificat et profil correspondant, ou intégration App Store Connect permettant leur gestion. Les clés `.p8`, certificats `.p12` et mots de passe doivent être saisis dans son stockage de secrets, jamais dans le dépôt ni dans une conversation.
 3. Construire l’archive et l’IPA signées. `bash tool/build_ios.sh archive` prépare cette construction sur un Mac dont Xcode est déjà configuré pour l’équipe. Le script ne crée pas de compte, ne devine pas l’équipe et ne publie rien.

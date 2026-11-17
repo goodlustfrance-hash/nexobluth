@@ -57,4 +57,9 @@ artifacts/
 *.keystore
 *.jks
 *.cer
+*.key
+*.pem
+*.dpapi
+*.pfx
+*.certSigningRequest
 ExportOptions.local.plist
